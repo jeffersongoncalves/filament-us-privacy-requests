@@ -39,7 +39,7 @@ class RequestActions
             ->modalDescription(__('filament-us-privacy-requests::filament-us-privacy-requests.actions.verify.description'))
             ->fillForm(fn (ConsumerRequest $record): array => [
                 'subject_type' => static::subjectClass($record),
-                'subject_id' => $record->getAttribute('subject_id'),
+                'subject_id' => (string) $record->getAttribute('subject_id'),
             ])
             ->schema([
                 Select::make('subject_type')
